@@ -1,23 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vanilla App Template</title>
+    <title>Image Search</title>
+
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <load src="./partials/header.html" icon-path="img/sprite.svg#logo" />
+    <header class="header">
+      <form class="form">
+        <label>
+          <input
+            type="text"
+            name="search-text"
+            class="search-input"
+            placeholder="Search images..."
+            required
+          />
+        </label>
+        <button type="submit" class="search-button">Search</button>
+      </form>
+    </header>
 
     <main>
-      <!-- Loads the specified .html file -->
-      <load src="./partials/vite-promo.html" />
-      <load src="./partials/badges.html" />
-    </main>
+      <section class="gallery-container">
+        <ul class="gallery"></ul>
 
-    <load src="./partials/footer.html" />
+        <span class="loader is-hidden"></span>
+      </section>
+    </main>
 
     <script type="module" src="./main.js"></script>
   </body>
+  <main>
+    <section class="gallery-container">
+      <ul class="gallery"></ul>
+
+      <button type="button" class="load-more-button load-more is-hidden">
+        Load more
+      </button>
+
+      <span class="loader is-hidden"></span>
+    </section>
+  </main>
 </html>
